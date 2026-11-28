@@ -7,8 +7,8 @@ the repository is not read. **Keep every section header below under its exact na
 format criteria grade exactly that. Your course repo link is the whole submission: no tool
 files and no evidence uploads are part of Assignment 5.
 
-**Contribution Number:** 1
-**Student:** Prasanna
+**Contribution Number:** [1]
+**Student:** LaxmiPrasanna Ravikanti
 **GitHub Username:** prasanna-4
 **Issue:** https://github.com/kubestellar/console/issues/24439
 **Pull Request:** [GitHub PR link, once opened]
@@ -279,6 +279,7 @@ One real entry beats ten plausible ones.]
 - KubeStellar CONTRIBUTING.md for development conventions and AI policy
 - INVENTORY.md in kubestellar/console for tracking interactive element locations
 - docs/AI-QUALITY-ASSURANCE.md for understanding CI gates and quality checks
+
 
 
 
