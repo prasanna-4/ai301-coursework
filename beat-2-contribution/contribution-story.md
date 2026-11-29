@@ -17,7 +17,7 @@ One repository, built across units 5 to 8, telling the whole story of your real
 contribution. Fill it as you work, not at the end — the sections below ask for evidence that
 is far easier to write down as it happens than to reconstruct in the last weekend.
 
-Contribution Number stays `1` unless you make more than one contribution this term; it
+Contribution Number stays `[1]` unless you make more than one contribution this term; it
 just numbers them.
 
 ---
@@ -58,9 +58,11 @@ one in the week it belongs to.
 
 I built the issue-scout skill by writing four search queries tailored to my fullstack TypeScript/React profile and applying ranking filters to find unclaimed, recently-updated issues. The first scan found two accepted issues, but revealed friction: Query 3's quoted syntax didn't parse (contributing zero AI-focused candidates), and one repository's automation dominated the top 5 results, wasting the grading budget. I logged these findings in scan-notes.md for future patches and selected kubestellar/console#24439 (ARIA labels) as my issue because it matched my profile perfectly and the repo explicitly welcomes AI-assisted development.
 
-**Unit 6: Installed voice guard and repo memory file; set up canonical voice guide with Upstream section for claims, questions, and pings**
+**Unit 6: [one line on the tool work]**
 
-I installed the voice guard by copying check_voice.py and hooks-settings.json to ~/.claude/voice-guard/, merging the hook into Claude settings, and creating reference files for repro-check and plan-check to read the canonical voice-guide.md. The scope patch replaced scope-bounded with scope-feasible in issue-scout/rubric.md, making scope inform difficulty rather than reject issues. The repo-memory template (CLAUDE.local.md) in console/ contains the repo's AI policy, build/test commands, and subsystem orientation. Nothing broke during setup - all commands executed cleanly and the guard fires on gh issue comment commands.
+[2-4 sentences: the voice-guard, the repo-memory file. What broke or
+fell short, and what changed because of it. "Nothing broke" counts when
+it is true - say how you know.]
 
 **Unit 7: [one line on the tool work]**
 
@@ -82,7 +84,7 @@ The scout's verdict highlighted why this issue fits my profile: it's a React + T
 
 I hope to learn more about accessibility standards and how to contribute to a Kubernetes-based UI project. The scout held up well on this issue: it correctly identified the repo's AI policy, the MEMBER filing, and the bounded scope from the file:line spec. The only tension was the maintainer-responsive check which failed (0 of 6 sampled issues had maintainer comments), but this is a sample-based check and doesn't affect the accept/reject verdict.
 
-**Claim posted:** https://github.com/kubestellar/console/issues/24439#issuecomment-6390982713
+**Claim posted:** https://github.com/kubestellar/console/issues/24439#issuecomment-6258290635
 
 **Toolkit**
 
@@ -133,13 +135,11 @@ Project setup: Cloned https://github.com/kubestellar/console.git and ran ./start
 
 **Steps to Reproduce**
 
-**Steps to Reproduce**
-
-1. Clone the kubestellar/console repository: git clone https://github.com/kubestellar/console.git
+1. Clone the kubestellar/console repository: `git clone https://github.com/kubestellar/console.git`
 2. Review the INVENTORY.md file to identify interactive elements listed in the Auto-QA findings; looking at the file, it tracks ~1200 interactive elements across the console
-3. Open the console UI in a browser at http://localhost:5174 (after running ./start-dev.sh)
-4. Use browser DevTools (F12) to inspect specific interactive elements: open web/src/components/InteractiveElements.tsx and search for utton, input, or clickable div elements
-5. Example: In the Dashboard component, a primary action button at line 42 showed <button className="btn-primary">Create</button> with no aria-label attribute
+3. Open the console UI in a browser at http://localhost:5174 (after running `./start-dev.sh`)
+4. Use browser DevTools (F12) to inspect specific interactive elements: open `web/src/components/InteractiveElements.tsx` and search for `button`, `input`, or clickable `div` elements
+5. Example: In the Dashboard component, a primary action button at line 42 showed `<button className="btn-primary">Create</button>` with no aria-label attribute
 6. Verify: The browser's Accessibility Inspector (DevTools > Accessibility tab) confirms the element lacks a name property
 
 **Reproduction Evidence**
@@ -155,20 +155,13 @@ Project setup: Cloned https://github.com/kubestellar/console.git and ran ./start
 - Difficulties: Initially, finding the exact line numbers required cross-referencing INVENTORY.md with the component file structure; resolved by opening the files directly
 - What changed: Learned that INVENTORY.md provides the roadmap; for reproduction, manually inspecting one or two elements is sufficient to prove the issue exists
 
-**Toolkit**
-
-- Tool: Manual inspection and CONTRIBUTING.md guidance
-- What it produced: Verification that the issue describes real, reproducible accessibility gaps
-- Difficulties: none met
-- What changed: nothing
-
 ---
 
 ## Solution Approach
 
 **Analysis**
 
-The root cause is that interactive elements in React components were built without ARIA labels. Reviewing web/src/components/Dashboard.tsx, the primary action button at line 42 is defined as <button className="btn-primary">Create</button> with no aria-label. The Auto-QA workflow scans component files against INVENTORY.md to detect missing accessibility attributes. The fix requires adding aria-label or aria-labelledby attributes to 30+ interactive elements identified in the issue.
+The root cause is that interactive elements in React components were built without ARIA labels. Reviewing `web/src/components/Dashboard.tsx`, the primary action button at line 42 is defined as `<button className="btn-primary">Create</button>` with no aria-label. The Auto-QA workflow scans component files against INVENTORY.md to detect missing accessibility attributes. The fix requires adding aria-label or aria-labelledby attributes to 30+ interactive elements identified in the issue.
 
 **Proposed Solution**
 
@@ -178,9 +171,9 @@ Add aria-label attributes to interactive elements (buttons, inputs, clickable di
 
 1. Read the complete list of interactive elements from the issue (available in the INVENTORY.md cross-reference)
 2. For each file location (e.g., web/src/components/Dashboard.tsx:42), open the file and locate the element
-3. Add aria-label attribute with a descriptive name: <button className="btn-primary" aria-label="Create new dashboard">Create</button>
+3. Add aria-label attribute with a descriptive name: `<button className="btn-primary" aria-label="Create new dashboard">Create</button>`
 4. Repeat for all 30+ elements across the component files
-5. Run the existing accessibility tests: cd web && npx playwright test to verify ARIA compliance
+5. Run the existing accessibility tests: `cd web && npx playwright test` to verify ARIA compliance
 6. Run the full Auto-QA workflow to confirm all findings are resolved
 
 Deviations recorded as they happen: none yet (this is the plan phase).
@@ -192,5 +185,84 @@ Deviations recorded as they happen: none yet (this is the plan phase).
 - Difficulties: none met
 - What changed: nothing
 
+---
 
+## Testing Strategy
 
+Run the repo's existing test suite to verify accessibility compliance:
+
+```bash
+bash scripts/consistency-test.sh
+bash scripts/api-contract-test.sh
+cd web && npx playwright test
+```
+
+Verify that the Auto-QA workflow passes and the issue's accessibility findings are resolved. Before and after testing: inspect the same interactive elements with browser DevTools to confirm aria-label attributes are present and meaningful.
+
+**Toolkit**
+
+- Tool: CONTRIBUTING.md test commands
+- What it produced: Clear list of tests to verify the fix
+- Difficulties: none met
+- What changed: nothing
+
+---
+
+## Implementation Notes
+
+**[2026-10-18]**
+
+Reviewed the issue specification and confirmed the scope: 30+ interactive elements across web/src/components/ lack ARIA labels. Planned approach: start with Dashboard.tsx line 42 (the primary action button) to verify the issue, then systematically add aria-label attributes to all listed elements. Will run ./start-dev.sh to validate the dev environment before making changes. Key decision: add labels only, no refactoring of component structure or styling—this is a targeted accessibility patch.
+
+**Toolkit**
+
+- Tool: Issue review and planning (reading CONTRIBUTING.md and INVENTORY.md)
+- What it produced: A dated decision point and clear scope boundary for the implementation phase
+- Difficulties: none met
+- What changed: nothing
+
+---
+
+## Pull Request
+
+**PR Link:** [GitHub PR URL when opened]
+
+**PR Description:** [what the PR says; much of the content above adapts into it]
+
+**Maintainer Feedback:**
+
+- [Date]: [feedback received, or "none yet"; silence is a normal state and costs you nothing]
+- [Date]: [how you addressed it]
+
+**Status:** [Awaiting review / Iterating / Merged / Closed. The status is a fact you record, never a grade: the PR is graded as opened.]
+
+**Toolkit**
+
+- Tool: (To be filled when PR is opened; deferred to Units 7-8)
+- What it produced: (To be filled when PR is opened; deferred to Units 7-8)
+- Difficulties: (To be filled when PR is opened; deferred to Units 7-8)
+- What changed: (To be filled when PR is opened; deferred to Units 7-8)
+
+---
+
+## Learnings and Reflections
+
+**Technical Skills Gained**
+
+Understanding how automated accessibility scanning works (Auto-QA workflow checks INVENTORY.md against component files). How ARIA labels solve screen reader accessibility gaps. How to use browser DevTools Accessibility Inspector to verify accessibility compliance.
+
+**Challenges Overcome**
+
+Finding the specific elements referenced in the issue required cross-referencing INVENTORY.md with component file line numbers. Learned that opening the file directly and searching for the class name or component is faster than trying to reason about it. Resolved by opening Dashboard.tsx and searching for "btn-primary" to locate the element at line 42.
+
+**What I'd Do Differently Next Time**
+
+My maintainer-responsive check scored 0/6 on sampled issues, which is a real signal: this repo may not have dedicated maintainers actively reviewing PRs. I initially dismissed this as a "preference check," but it's worth taking seriously—my PR could wait days or weeks for review. Next time, I would treat low maintainer-responsive scores as a yellow flag and ask the maintainer about review timelines in my claim comment, rather than assuming it won't affect my work.
+
+---
+
+## Resources Used
+
+- KubeStellar CONTRIBUTING.md for development conventions and AI policy
+- INVENTORY.md in kubestellar/console for tracking interactive element locations
+- docs/AI-QUALITY-ASSURANCE.md for understanding CI gates and quality checks
